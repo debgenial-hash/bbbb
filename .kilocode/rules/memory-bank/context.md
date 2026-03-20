@@ -2,9 +2,9 @@
 
 ## Current State
 
-**Template Status**: ✅ Complete and production-ready
+**Template Status**: ✅ Complete with backend database
 
-The template is fully implemented with all core sections working. It's ready for AI-assisted customization.
+The template is fully implemented with all core sections working. Database is set up for form submissions and user data storage.
 
 ## Recently Completed
 
@@ -14,6 +14,8 @@ The template is fully implemented with all core sections working. It's ready for
 - [x] Content centralized in constants.ts
 - [x] Responsive design for all breakpoints
 - [x] Icon mapping system for easy customization
+- [x] SQLite database with Drizzle ORM
+- [x] Form submission handling with database storage
 
 ## Sections Implemented
 
@@ -81,13 +83,30 @@ Edit `src/app/page.tsx`:
 
 - Hero image is a placeholder SVG → Replace with real product screenshot
 - Logo cloud uses text → Replace with actual company logos if available
-- Form submissions are non-functional → Need backend integration
+- Form submissions → Now functional with SQLite database storage
 - Avatar images use initials → Replace with real photos if available
+
+## Database Schema
+
+| Table        | Description                        | File               |
+| ------------ | ---------------------------------- | ------------------ |
+| users        | User accounts (name, email)       | `src/db/schema.ts`|
+| submissions  | Contact form submissions           | `src/db/schema.ts`|
+
+## Usage
+
+```typescript
+import { db } from "@/db";
+import { submissions } from "@/db/schema";
+
+// Save form submission
+await db.insert(submissions).values({ email, name, message });
+```
 
 ## Pending Improvements (Optional)
 
 - [ ] Add dark mode support
 - [ ] Add Framer Motion animations
 - [ ] Add more section variants
-- [ ] Add form submission handling
+- [x] Add form submission handling
 - [ ] Add real logo images

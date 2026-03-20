@@ -10,6 +10,7 @@
 | Tailwind CSS | 4.x     | Utility-first CSS               |
 | Lucide React | 0.562.x | Icon library                    |
 | Bun          | Latest  | Package manager & runtime       |
+| Drizzle ORM  | 0.45.x  | SQLite database ORM             |
 
 ## Development Environment
 
@@ -27,6 +28,8 @@ bun build          # Production build
 bun start          # Start production server
 bun lint           # Run ESLint
 bun typecheck      # Run TypeScript type checking
+bun db:generate    # Generate database migrations
+bun db:migrate     # Run database migrations
 ```
 
 ## Project Configuration
@@ -61,7 +64,9 @@ bun typecheck      # Run TypeScript type checking
   "lucide-react": "^0.562.0", // Icons
   "next": "^16.1.3", // Framework
   "react": "^19.2.3", // UI library
-  "react-dom": "^19.2.3" // React DOM
+  "react-dom": "^19.2.3", // React DOM
+  "drizzle-orm": "^0.45.1", // Database ORM
+  "@kilocode/app-builder-db": "github:Kilo-Org/app-builder-db#main" // DB client
 }
 ```
 
@@ -76,7 +81,8 @@ bun typecheck      # Run TypeScript type checking
   "@tailwindcss/postcss": "^4.1.17",
   "tailwindcss": "^4.1.17",
   "eslint": "^9.39.1",
-  "eslint-config-next": "^16.0.0"
+  "eslint-config-next": "^16.0.0",
+  "drizzle-kit": "^0.31.10" // Database migrations
 }
 ```
 
@@ -89,6 +95,7 @@ bun typecheck      # Run TypeScript type checking
 ├── CONTEXT.md              # Project overview
 ├── package.json            # Dependencies and scripts
 ├── bun.lock                # Bun lockfile
+├── drizzle.config.ts       # Drizzle ORM configuration
 ├── next.config.ts          # Next.js configuration
 ├── tsconfig.json           # TypeScript configuration
 ├── postcss.config.mjs      # PostCSS (Tailwind) config
@@ -98,22 +105,27 @@ bun typecheck      # Run TypeScript type checking
 └── src/                    # Source code
     ├── app/                # Next.js App Router
     ├── components/         # React components
-    └── lib/                # Utilities and constants
+    ├── lib/                # Utilities and constants
+    └── db/                 # Database
+        ├── index.ts        # Database client
+        ├── schema.ts       # Table definitions
+        ├── migrate.ts      # Migration runner
+        └── migrations/    # Generated migrations
 ```
 
 ## Technical Constraints
 
-### No Database
+### Database
 
-- All content is static in `constants.ts`
-- No API routes needed
-- No server-side data fetching
+- SQLite database with Drizzle ORM
+- Tables: users, submissions
+- Use in Server Components and Server Actions only
 
 ### No External Services
 
-- No authentication
+- No authentication (can be added)
 - No payment processing (pricing is display-only)
-- Forms are placeholder (no backend submission)
+- Forms store data in local SQLite database
 
 ### Browser Support
 
@@ -150,8 +162,9 @@ bun typecheck      # Run TypeScript type checking
 
 ### Environment Variables
 
-- None required for base template
-- Add as needed for analytics, form integrations
+- `DB_URL` - Database connection URL (provided by sandbox)
+- `DB_TOKEN` - Database authentication token (provided by sandbox)
+- Add other variables as needed for analytics, form integrations
 
 ## Development Workflow
 
